@@ -191,4 +191,4 @@ require (
 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
 )
 
-replace istio.io/istio => github.com/openshift-service-mesh/istio v0.0.0-20261123193103-e6ec340b8f2f
+replace istio.io/istio => github.com/openshift-service-mesh/istio v0.0.0-20261130072206-03d2700ca83b
