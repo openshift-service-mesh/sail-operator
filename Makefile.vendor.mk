@@ -7,7 +7,7 @@ VERSIONS_YAML_FILE ?= versions.ossm.yaml
 USE_IMAGE_DIGESTS = false
 GENERATE_RELATED_IMAGES = false
 PATCH_HELM_VALUES = false
-IMAGE ?= $$\{OSSM_OPERATOR_3_4\}
+IMAGE ?= registry.redhat.io/openshift-service-mesh/istio-rhel9-operator@sha256:ced6306fb3cd7f858c39ccf00fcecc00cd1fde00610d6175f1bb3bd4a392568b
 
 .PHONY: build-fips
 build-fips: ## Build sail-operator binary for FIPS mode.
