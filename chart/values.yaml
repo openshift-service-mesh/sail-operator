@@ -18,12 +18,14 @@ csv:
     This version of the operator supports the following Istio versions:
 
     - v1.31-latest
+    - v1.31.5
     - v1.31.4
     - v1.31.3
     - v1.31.2
     - v1.31.1
     - v1.31.0
     - v1.30-latest
+    - v1.30.9
     - v1.30.8
     - v1.30.7
     - v1.30.6
