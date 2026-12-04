@@ -187,4 +187,4 @@ require (
 	sigs.k8s.io/yaml v1.6.0 // indirect
 )
 
-replace istio.io/istio => github.com/openshift-service-mesh/istio v0.0.0-20261112121618-c0e8424beae3
+replace istio.io/istio => github.com/openshift-service-mesh/istio v0.0.0-20261204135836-38a2fe153949
