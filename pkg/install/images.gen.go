@@ -86,5 +86,11 @@ func init() {
 			CNIImage:     "registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:522e1049214687e42255947dab66411fe81cab0a8ef52f50730a444f875d562a",
 			ZTunnelImage: "registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:b32fa7d7147b952299f9e12d99b10233af73dd58fe01c01c69cd733f30155cf5",
 		},
+		"v1.30.8": {
+			IstiodImage:  "registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9@sha256:c67252894fd791a8127001bb676ed0c19002c8cbeed4a0c02977ce3ca4e56cfc",
+			ProxyImage:   "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:26ca4d7be9ccb108aa099dcf968bc09c82c65f81e4a39a6406ebb00c29336d81",
+			CNIImage:     "registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:afd9e040c79879670c28d607f5e0a1cb9578abf73b17acd7d903e8972f779c08",
+			ZTunnelImage: "registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:66fb2046bf93c51dea1604a1760ec4824101a6d1bcc22f3a3f10ed51fa94969a",
+		},
 	}
 }

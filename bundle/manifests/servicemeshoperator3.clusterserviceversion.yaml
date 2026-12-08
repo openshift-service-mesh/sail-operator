@@ -45,7 +45,7 @@ metadata:
     capabilities: Seamless Upgrades
     categories: OpenShift Optional, Integration & Delivery, Networking, Security
     containerImage: ${OSSM_OPERATOR_3_4}
-    createdAt: "2026-12-07T09:00:22Z"
+    createdAt: "2026-12-07T16:57:40Z"
     description: The OpenShift Service Mesh Operator enables you to install, configure, and manage an instance of Red Hat OpenShift Service Mesh. OpenShift Service Mesh is based on the open source Istio project.
     features.operators.openshift.io/cnf: "false"
     features.operators.openshift.io/cni: "true"
@@ -871,11 +871,16 @@ spec:
                   images.v1_30_5.must-gather: registry.redhat.io/openshift-service-mesh/istio-must-gather-rhel9@sha256:d4bb3b6989f14d728b672dd77fda1e8a54a589e6a2197346ec9b160632a4751e
                   images.v1_30_5.proxy: registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:bf579795f6220399ef4c4e2a9cb5ae4a3968f2f30a26938666bf555071eb167b
                   images.v1_30_5.ztunnel: registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:b32fa7d7147b952299f9e12d99b10233af73dd58fe01c01c69cd733f30155cf5
-                  images.v1_30_8.cni: ${ISTIO_CNI_1_30}
-                  images.v1_30_8.istiod: ${ISTIO_PILOT_1_30}
-                  images.v1_30_8.must-gather: ${OSSM_MUST_GATHER_3_4}
-                  images.v1_30_8.proxy: ${ISTIO_PROXY_1_30}
-                  images.v1_30_8.ztunnel: ${ISTIO_ZTUNNEL_1_30}
+                  images.v1_30_8.cni: registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:afd9e040c79879670c28d607f5e0a1cb9578abf73b17acd7d903e8972f779c08
+                  images.v1_30_8.istiod: registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9@sha256:c67252894fd791a8127001bb676ed0c19002c8cbeed4a0c02977ce3ca4e56cfc
+                  images.v1_30_8.must-gather: registry.redhat.io/openshift-service-mesh/istio-must-gather-rhel9@sha256:e31c6714f3123d3946b28f0b78f4a1970c826cb578c3358dbf2b3885962e2c22
+                  images.v1_30_8.proxy: registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:26ca4d7be9ccb108aa099dcf968bc09c82c65f81e4a39a6406ebb00c29336d81
+                  images.v1_30_8.ztunnel: registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:66fb2046bf93c51dea1604a1760ec4824101a6d1bcc22f3a3f10ed51fa94969a
+                  images.v1_30_9.cni: ${ISTIO_CNI_1_30}
+                  images.v1_30_9.istiod: ${ISTIO_PILOT_1_30}
+                  images.v1_30_9.must-gather: ${OSSM_MUST_GATHER_3_4}
+                  images.v1_30_9.proxy: ${ISTIO_PROXY_1_30}
+                  images.v1_30_9.ztunnel: ${ISTIO_ZTUNNEL_1_30}
                   kubectl.kubernetes.io/default-container: sail-operator
                 labels:
                   app.kubernetes.io/created-by: servicemeshoperator3
