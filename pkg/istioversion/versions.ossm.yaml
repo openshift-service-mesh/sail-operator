@@ -48,8 +48,8 @@ versions:
     repo: https://github.com/istio/istio
     commit: 1.24.3
     charts:
-      - https://istio-release.storage.googleapis.com/charts/base-1.24.3.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-1.24.3.tgz
-      - https://istio-release.storage.googleapis.com/charts/gateway-1.24.3.tgz
-      - https://istio-release.storage.googleapis.com/charts/cni-1.24.3.tgz
-      - https://istio-release.storage.googleapis.com/charts/ztunnel-1.24.3.tgz
+      - https://blob.istio.io/istio-release/charts/base-1.24.3.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-1.24.3.tgz
+      - https://blob.istio.io/istio-release/charts/gateway-1.24.3.tgz
+      - https://blob.istio.io/istio-release/charts/cni-1.24.3.tgz
+      - https://blob.istio.io/istio-release/charts/ztunnel-1.24.3.tgz

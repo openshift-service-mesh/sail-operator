@@ -18,61 +18,61 @@ versions:
     repo: https://github.com/istio/istio
     commit: 1.24.6
     charts:
-      - https://istio-release.storage.googleapis.com/charts/base-1.24.6.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-1.24.6.tgz
-      - https://istio-release.storage.googleapis.com/charts/gateway-1.24.6.tgz
-      - https://istio-release.storage.googleapis.com/charts/cni-1.24.6.tgz
-      - https://istio-release.storage.googleapis.com/charts/ztunnel-1.24.6.tgz
+      - https://blob.istio.io/istio-release/charts/base-1.24.6.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-1.24.6.tgz
+      - https://blob.istio.io/istio-release/charts/gateway-1.24.6.tgz
+      - https://blob.istio.io/istio-release/charts/cni-1.24.6.tgz
+      - https://blob.istio.io/istio-release/charts/ztunnel-1.24.6.tgz
   - name: v1.24.5
     version: 1.24.5
     repo: https://github.com/istio/istio
     commit: 1.24.5
     charts:
-      - https://istio-release.storage.googleapis.com/charts/base-1.24.5.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-1.24.5.tgz
-      - https://istio-release.storage.googleapis.com/charts/gateway-1.24.5.tgz
-      - https://istio-release.storage.googleapis.com/charts/cni-1.24.5.tgz
-      - https://istio-release.storage.googleapis.com/charts/ztunnel-1.24.5.tgz
+      - https://blob.istio.io/istio-release/charts/base-1.24.5.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-1.24.5.tgz
+      - https://blob.istio.io/istio-release/charts/gateway-1.24.5.tgz
+      - https://blob.istio.io/istio-release/charts/cni-1.24.5.tgz
+      - https://blob.istio.io/istio-release/charts/ztunnel-1.24.5.tgz
   - name: v1.24.4
     version: 1.24.4
     repo: https://github.com/istio/istio
     commit: 1.24.4
     charts:
-      - https://istio-release.storage.googleapis.com/charts/base-1.24.4.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-1.24.4.tgz
-      - https://istio-release.storage.googleapis.com/charts/gateway-1.24.4.tgz
-      - https://istio-release.storage.googleapis.com/charts/cni-1.24.4.tgz
-      - https://istio-release.storage.googleapis.com/charts/ztunnel-1.24.4.tgz
+      - https://blob.istio.io/istio-release/charts/base-1.24.4.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-1.24.4.tgz
+      - https://blob.istio.io/istio-release/charts/gateway-1.24.4.tgz
+      - https://blob.istio.io/istio-release/charts/cni-1.24.4.tgz
+      - https://blob.istio.io/istio-release/charts/ztunnel-1.24.4.tgz
   - name: v1.24.3
     version: 1.24.3
     repo: https://github.com/istio/istio
     commit: 1.24.3
     charts:
-      - https://istio-release.storage.googleapis.com/charts/base-1.24.3.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-1.24.3.tgz
-      - https://istio-release.storage.googleapis.com/charts/gateway-1.24.3.tgz
-      - https://istio-release.storage.googleapis.com/charts/cni-1.24.3.tgz
-      - https://istio-release.storage.googleapis.com/charts/ztunnel-1.24.3.tgz
+      - https://blob.istio.io/istio-release/charts/base-1.24.3.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-1.24.3.tgz
+      - https://blob.istio.io/istio-release/charts/gateway-1.24.3.tgz
+      - https://blob.istio.io/istio-release/charts/cni-1.24.3.tgz
+      - https://blob.istio.io/istio-release/charts/ztunnel-1.24.3.tgz
   - name: v1.24.2
     version: 1.24.2
     repo: https://github.com/istio/istio
     commit: 1.24.2
     charts:
-      - https://istio-release.storage.googleapis.com/charts/base-1.24.2.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-1.24.2.tgz
-      - https://istio-release.storage.googleapis.com/charts/gateway-1.24.2.tgz
-      - https://istio-release.storage.googleapis.com/charts/cni-1.24.2.tgz
-      - https://istio-release.storage.googleapis.com/charts/ztunnel-1.24.2.tgz
+      - https://blob.istio.io/istio-release/charts/base-1.24.2.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-1.24.2.tgz
+      - https://blob.istio.io/istio-release/charts/gateway-1.24.2.tgz
+      - https://blob.istio.io/istio-release/charts/cni-1.24.2.tgz
+      - https://blob.istio.io/istio-release/charts/ztunnel-1.24.2.tgz
   - name: v1.24.1
     version: 1.24.1
     repo: https://github.com/istio/istio
     commit: 1.24.1
     charts:
-      - https://istio-release.storage.googleapis.com/charts/base-1.24.1.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-1.24.1.tgz
-      - https://istio-release.storage.googleapis.com/charts/gateway-1.24.1.tgz
-      - https://istio-release.storage.googleapis.com/charts/cni-1.24.1.tgz
-      - https://istio-release.storage.googleapis.com/charts/ztunnel-1.24.1.tgz
+      - https://blob.istio.io/istio-release/charts/base-1.24.1.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-1.24.1.tgz
+      - https://blob.istio.io/istio-release/charts/gateway-1.24.1.tgz
+      - https://blob.istio.io/istio-release/charts/cni-1.24.1.tgz
+      - https://blob.istio.io/istio-release/charts/ztunnel-1.24.1.tgz
   - name: v1.23-latest
     ref: v1.23.6
   - name: v1.23.6
@@ -80,53 +80,53 @@ versions:
     repo: https://github.com/istio/istio
     commit: 1.23.6
     charts:
-      - https://istio-release.storage.googleapis.com/charts/base-1.23.6.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-1.23.6.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-remote-1.23.6.tgz
-      - https://istio-release.storage.googleapis.com/charts/gateway-1.23.6.tgz
-      - https://istio-release.storage.googleapis.com/charts/cni-1.23.6.tgz
-      - https://istio-release.storage.googleapis.com/charts/ztunnel-1.23.6.tgz
+      - https://blob.istio.io/istio-release/charts/base-1.23.6.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-1.23.6.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-remote-1.23.6.tgz
+      - https://blob.istio.io/istio-release/charts/gateway-1.23.6.tgz
+      - https://blob.istio.io/istio-release/charts/cni-1.23.6.tgz
+      - https://blob.istio.io/istio-release/charts/ztunnel-1.23.6.tgz
   - name: v1.23.5
     version: 1.23.5
     repo: https://github.com/istio/istio
     commit: 1.23.5
     charts:
-      - https://istio-release.storage.googleapis.com/charts/base-1.23.5.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-1.23.5.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-remote-1.23.5.tgz
-      - https://istio-release.storage.googleapis.com/charts/gateway-1.23.5.tgz
-      - https://istio-release.storage.googleapis.com/charts/cni-1.23.5.tgz
-      - https://istio-release.storage.googleapis.com/charts/ztunnel-1.23.5.tgz
+      - https://blob.istio.io/istio-release/charts/base-1.23.5.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-1.23.5.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-remote-1.23.5.tgz
+      - https://blob.istio.io/istio-release/charts/gateway-1.23.5.tgz
+      - https://blob.istio.io/istio-release/charts/cni-1.23.5.tgz
+      - https://blob.istio.io/istio-release/charts/ztunnel-1.23.5.tgz
   - name: v1.23.4
     version: 1.23.4
     repo: https://github.com/istio/istio
     commit: 1.23.4
     charts:
-      - https://istio-release.storage.googleapis.com/charts/base-1.23.4.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-1.23.4.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-remote-1.23.4.tgz
-      - https://istio-release.storage.googleapis.com/charts/gateway-1.23.4.tgz
-      - https://istio-release.storage.googleapis.com/charts/cni-1.23.4.tgz
-      - https://istio-release.storage.googleapis.com/charts/ztunnel-1.23.4.tgz
+      - https://blob.istio.io/istio-release/charts/base-1.23.4.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-1.23.4.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-remote-1.23.4.tgz
+      - https://blob.istio.io/istio-release/charts/gateway-1.23.4.tgz
+      - https://blob.istio.io/istio-release/charts/cni-1.23.4.tgz
+      - https://blob.istio.io/istio-release/charts/ztunnel-1.23.4.tgz
   - name: v1.23.3
     version: 1.23.3
     repo: https://github.com/istio/istio
     commit: 1.23.3
     charts:
-      - https://istio-release.storage.googleapis.com/charts/base-1.23.3.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-1.23.3.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-remote-1.23.3.tgz
-      - https://istio-release.storage.googleapis.com/charts/gateway-1.23.3.tgz
-      - https://istio-release.storage.googleapis.com/charts/cni-1.23.3.tgz
-      - https://istio-release.storage.googleapis.com/charts/ztunnel-1.23.3.tgz
+      - https://blob.istio.io/istio-release/charts/base-1.23.3.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-1.23.3.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-remote-1.23.3.tgz
+      - https://blob.istio.io/istio-release/charts/gateway-1.23.3.tgz
+      - https://blob.istio.io/istio-release/charts/cni-1.23.3.tgz
+      - https://blob.istio.io/istio-release/charts/ztunnel-1.23.3.tgz
   - name: v1.23.0
     version: 1.23.0
     repo: https://github.com/istio/istio
     commit: 1.23.0
     charts:
-      - https://istio-release.storage.googleapis.com/charts/base-1.23.0.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-1.23.0.tgz
-      - https://istio-release.storage.googleapis.com/charts/istiod-remote-1.23.0.tgz
-      - https://istio-release.storage.googleapis.com/charts/gateway-1.23.0.tgz
-      - https://istio-release.storage.googleapis.com/charts/cni-1.23.0.tgz
-      - https://istio-release.storage.googleapis.com/charts/ztunnel-1.23.0.tgz
+      - https://blob.istio.io/istio-release/charts/base-1.23.0.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-1.23.0.tgz
+      - https://blob.istio.io/istio-release/charts/istiod-remote-1.23.0.tgz
+      - https://blob.istio.io/istio-release/charts/gateway-1.23.0.tgz
+      - https://blob.istio.io/istio-release/charts/cni-1.23.0.tgz
+      - https://blob.istio.io/istio-release/charts/ztunnel-1.23.0.tgz
