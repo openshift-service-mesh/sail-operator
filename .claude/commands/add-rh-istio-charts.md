@@ -3,11 +3,13 @@
 Automates the midstream pattern used by PRs like
 [#1308](https://github.com/openshift-service-mesh/sail-operator/pull/1308),
 [#1307](https://github.com/openshift-service-mesh/sail-operator/pull/1307),
-[#1164](https://github.com/openshift-service-mesh/sail-operator/pull/1164):
+[#1164](https://github.com/openshift-service-mesh/sail-operator/pull/1164),
+[#1396](https://github.com/openshift-service-mesh/sail-operator/pull/1396):
 swap upstream helm chart URLs in `versions.ossm.yaml` for Red Hat charts from
 `openshift-service-mesh/istio-release`, add Konflux image placeholders in
-`ossm/values.yaml`, run `make gen`, and open a PR against an OSSM `release-3.X`
-branch.
+`ossm/values.yaml`, retire previous z-stream placeholders (restore GA digests or
+remove never productized versions), run `make gen`, and open a **human-review**
+PR against an OSSM `release-3.X` branch.
 
 ## Modes
 
@@ -86,7 +88,10 @@ The script:
 5. Resolves the `istio-release` commit that published `X.Y.Z-redhat/helm` and HEAD-checks all five tarballs
 6. Infers placeholder **components** from existing `images.vX_Y_*` entries on that branch (e.g. `1.31.x` often omits `must-gather`; `1.30.x` includes it)
 7. Infers `${OSSM_MUST_GATHER_X_Y}` from existing values or prior RH PRs on the same base (falls back to the branch minor)
-8. Prints the planned `versions.ossm.yaml` + `ossm/values.yaml` edits
+8. Retires previous z-stream placeholders on the same Istio minor (always on placeholders on `release-X.Y`):
+   - if the previous patch was productized, restore GA digests from the latest `release-X.Y.Z` tip (same shape as #1396; do **not** rename keys like #1394)
+   - if it was never productized, remove that Istio version from midstream (`ossm/values.yaml` + `versions.ossm.yaml`)
+9. Prints the planned `versions.ossm.yaml` + `ossm/values.yaml` edits
 
 **Show the script output to the user.** On failure, STOP and explain what is missing (upstream charts, istio-release publish, conflicting PR, etc.).
 

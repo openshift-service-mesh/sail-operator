@@ -24,6 +24,12 @@
 #   ./hack/add-rh-istio-charts.sh --dry-run --branch release-3.4 --versions 1.30.8
 #   ./hack/add-rh-istio-charts.sh --branch release-3.4 --versions 1.30.8
 #
+# release-X.Y keeps Konflux placeholders for the in flight z-stream. When a newer
+# Istio patch is added, previous placeholder blocks on that minor must be retired:
+#   - if productized: restore GA digests from the latest release-X.Y.Z tip (#1396)
+#   - if never productized: remove that Istio version from midstream entirely
+# Do NOT rename placeholder keys (that was the wrong shape in #1394).
+#
 # Requires: gh, yq, curl, python3. Apply / --create-pr also need a clean OSSM
 # checkout with pkg/istioversion/versions.ossm.yaml and ossm/values.yaml, plus
 # git push permission. Created PRs are for human review (no auto-merge labels).
@@ -150,10 +156,15 @@ TMPDIR_ROOT="$(mktemp -d)"
 trap 'rm -rf "$TMPDIR_ROOT"' EXIT
 RH_PR_CACHE_FILE="${TMPDIR_ROOT}/rh-prs.tsv"
 declare -A MUST_GATHER_CACHE=()
+# Cached retirement rows collected during verify: action<TAB>old_ver<TAB>detail
+# action = restore-ga, remove-never-productized
+RETIRE_ROWS=()
 VERSIONS=()
 
 VERSIONS_PATH="$VERSIONS_YAML_FILE"
 VALUES_PATH="$HELM_VALUES_FILE"
+LATEST_XYZ_BRANCH=""
+LATEST_XYZ_VALUES=""
 
 fetch_file() {
   local path="$1" dest="$2" ref="${3:-$BRANCH}"
@@ -465,16 +476,28 @@ pr_title_for_versions() {
 }
 
 pr_body_for_versions() {
-  local parts=() v bullets=""
+  local parts=() v bullets="" retire=""
   IFS=',' read -r -a parts <<< "$VERSIONS_CSV"
   for v in "${parts[@]}"; do
     bullets+="- Point \`v${v}\` chart URLs in \`versions.ossm.yaml\` at istio-release RH charts"$'\n'
+  done
+  local action old detail
+  for row in "${RETIRE_ROWS[@]:-}"; do
+    IFS=$'\t' read -r action old detail <<<"$row"
+    case "$action" in
+      restore-ga)
+        retire+="- Restore GA digests for \`images.v$(underscore "$old").*\` from \`${detail}\`"$'\n'
+        ;;
+      remove-never-productized)
+        retire+="- Remove never productized Istio \`${old}\` from midstream (no GA digests on \`${detail}\`)"$'\n'
+        ;;
+    esac
   done
   cat <<EOF
 Add RH helm charts and Konflux placeholders
 
 ${bullets}- Add Konflux image placeholders in \`ossm/values.yaml\`
-- Run \`make gen\` to refresh charts and bundle manifests
+${retire}- Run \`make gen\` to refresh charts and bundle manifests
 
 Please review carefully before merging. This PR was opened by automation and is **not** set to auto-merge.
 EOF
@@ -732,25 +755,252 @@ summarize_previous_prs() {
   done <"$RH_PR_CACHE_FILE"
 }
 
+# Newest release-X.Y.Z tip for BRANCH=release-X.Y (numeric patch only; ignores -placeholders etc).
+latest_release_xyz_branch() {
+  local prefix="$BRANCH" tip
+  [[ "$prefix" =~ ^release-[0-9]+\.[0-9]+$ ]] || return 1
+  tip="$(
+    gh api "repos/${REPO}/branches?per_page=100" --paginate --jq '.[].name' \
+      | grep -E "^${prefix}\\.[0-9]+$" \
+      | sort -t. -k3,3n \
+      | tail -n1 || true
+  )"
+  [[ -n "$tip" ]] || return 1
+  printf '%s' "$tip"
+}
+
+ensure_latest_xyz_values() {
+  if [[ -n "$LATEST_XYZ_BRANCH" && -n "$LATEST_XYZ_VALUES" && -f "$LATEST_XYZ_VALUES" ]]; then
+    return 0
+  fi
+  LATEST_XYZ_BRANCH="$(latest_release_xyz_branch || true)"
+  if [[ -z "$LATEST_XYZ_BRANCH" ]]; then
+    warn "No release-X.Y.Z tip found for ${BRANCH}; cannot restore GA digests from a z-stream branch"
+    return 1
+  fi
+  LATEST_XYZ_VALUES="${TMPDIR_ROOT}/values-${LATEST_XYZ_BRANCH}.yaml"
+  info "Using ${LATEST_XYZ_BRANCH} as GA digest source for previous placeholders"
+  fetch_file "$HELM_VALUES_FILE" "$LATEST_XYZ_VALUES" "$LATEST_XYZ_BRANCH"
+}
+
+# True if values text has registry digests for images.vKEY.*
+version_has_ga_digests_in_file() {
+  local ver="$1" file="$2"
+  local key
+  key="$(underscore "$ver")"
+  grep -Eq "images\.v${key}\.[A-Za-z0-9-]+:[[:space:]]*registry\.redhat\.io/" "$file"
+}
+
+# True if values text still has ${…} placeholders for images.vKEY.*
+version_has_placeholders_in_file() {
+  local ver="$1" file="$2"
+  local key
+  key="$(underscore "$ver")"
+  grep -Eq "images\.v${key}\.[A-Za-z0-9-]+:[[:space:]]*[$]{" "$file"
+}
+
+# Print older Istio patch versions in the same minor that still have ${…} placeholders
+# on the current branch, excluding versions being added in this run.
+previous_placeholder_versions() {
+  local new_ver="$1"
+  local minor key skip
+  minor="$(istio_minor "$new_ver")"
+  key="$(underscore "$minor")"
+  skip="$(printf '%s\n' "${VERSIONS[@]}" | paste -sd, -)"
+  python3 - "$VALUES_PATH" "$key" "$new_ver" "$skip" <<'PY'
+import re, sys
+path, minor_key, new_ver, skip_csv = sys.argv[1:5]
+text = open(path).read()
+skip = {v.strip() for v in skip_csv.split(",") if v.strip()}
+skip.add(new_ver)
+found = set()
+for m in re.finditer(rf"images\.v{re.escape(minor_key)}_(\d+)\.([A-Za-z0-9-]+):\s*\$\{{", text):
+    # minor_key is like 1_31 → version 1.31.N
+    ver = minor_key.replace("_", ".") + "." + m.group(1)
+    if ver in skip:
+        continue
+    found.add(ver)
+
+def ver_key(v):
+    return tuple(int(p) for p in v.split("."))
+
+for v in sorted(found, key=ver_key):
+    print(v)
+PY
+}
+
+collect_retire_actions_for_version() {
+  local new_ver="$1"
+  local old_ver action detail
+  local -a prevs=()
+
+  mapfile -t prevs < <(previous_placeholder_versions "$new_ver" || true)
+  ((${#prevs[@]})) || return 0
+
+  if ! ensure_latest_xyz_values; then
+    for old_ver in "${prevs[@]}"; do
+      warn "${new_ver}: previous ${old_ver} still has placeholders, but no release-X.Y.Z tip was found — leaving for manual cleanup"
+    done
+    return 0
+  fi
+
+  for old_ver in "${prevs[@]}"; do
+    # Deduplicate across multiple new versions in one run.
+    local already=""
+    for row in "${RETIRE_ROWS[@]:-}"; do
+      IFS=$'\t' read -r _ aold _ <<<"$row"
+      if [[ "$aold" == "$old_ver" ]]; then
+        already=1
+        break
+      fi
+    done
+    [[ -z "$already" ]] || continue
+
+    if version_has_ga_digests_in_file "$old_ver" "$LATEST_XYZ_VALUES"; then
+      action="restore-ga"
+      detail="$LATEST_XYZ_BRANCH"
+      ok "${old_ver}: will restore GA digests from ${LATEST_XYZ_BRANCH} (productized; keep entry)"
+    else
+      action="remove-never-productized"
+      detail="$LATEST_XYZ_BRANCH"
+      ok "${old_ver}: will remove from midstream (no GA digests on ${LATEST_XYZ_BRANCH}; never productized)"
+    fi
+    RETIRE_ROWS+=("${action}"$'\t'"${old_ver}"$'\t'"${detail}")
+  done
+}
+
+plan_retire_edits() {
+  local action old detail
+  ((${#RETIRE_ROWS[@]})) || return 0
+  info "Previous placeholder retirement (release-X.Y keeps placeholders only for the in-flight z-stream)"
+  for row in "${RETIRE_ROWS[@]}"; do
+    IFS=$'\t' read -r action old detail <<<"$row"
+    case "$action" in
+      restore-ga)
+        echo "  ossm/values.yaml: restore GA digests for images.v$(underscore "$old").* from ${detail}" >&2
+        echo "    (keep v${old} in versions.ossm.yaml; do NOT rename keys)" >&2
+        ;;
+      remove-never-productized)
+        echo "  ossm/values.yaml: remove images.v$(underscore "$old").* placeholder block" >&2
+        echo "  versions.ossm.yaml: delete v${old} entry (never productized; source=${detail})" >&2
+        ;;
+    esac
+  done
+}
+
+apply_restore_ga_images() {
+  local ver="$1" xyz_file="$2" xyz_branch="$3"
+  local key ossm_z comment
+  key="$(underscore "$ver")"
+  ossm_z="${xyz_branch#release-}"
+  comment="# ${ver} images after ${ossm_z} GA"
+  python3 - "$HELM_VALUES_FILE" "$xyz_file" "$key" "$ver" "$comment" <<'PY'
+import re, sys
+path, xyz_path, key, ver, comment = sys.argv[1:6]
+text = open(path).read()
+xyz = open(xyz_path).read()
+
+digest_lines = []
+for m in re.finditer(rf"(?m)^([ \t]*images\.v{re.escape(key)}\.[A-Za-z0-9-]+:[ \t]*registry\.redhat\.io/[^\n]+)\n", xyz):
+    digest_lines.append(m.group(1))
+if not digest_lines:
+    raise SystemExit(f"No GA digest lines for images.v{key}.* in {xyz_path}")
+
+block = "    " + comment + "\n" + "\n".join(digest_lines) + "\n"
+
+# Drop any existing comment immediately above the first images.vKEY line, then the image lines.
+pattern = re.compile(
+    rf"^[ \t]*# [^\n]*{re.escape(ver)}[^\n]*\n(?=[ \t]*images\.v{re.escape(key)}\.)|"
+    rf"^[ \t]*images\.v{re.escape(key)}\.[A-Za-z0-9-]+:[^\n]*\n",
+    re.M,
+)
+text2, n = pattern.subn("", text)
+if n == 0:
+    raise SystemExit(f"Could not find images.v{key}.* block to restore in {path}")
+
+# Insert restored block where the old block started (first removal point approximated:
+# after the last remaining images line of an older patch in the same minor, else before service:).
+minor_key = "_".join(key.split("_")[:2])  # 1_31_4 → 1_31
+matches = list(re.finditer(rf"^[ \t]*images\.v{re.escape(minor_key)}_\d+\.[A-Za-z0-9-]+:[^\n]*\n", text2, re.M))
+# Prefer inserting after the highest patch < current, else after any same-minor line.
+insert_at = None
+ver_patch = int(key.split("_")[-1])
+best_patch = -1
+for m in matches:
+    mk = re.search(rf"images\.v{re.escape(minor_key)}_(\d+)\.", m.group(0))
+    if not mk:
+        continue
+    p = int(mk.group(1))
+    if p < ver_patch and p >= best_patch:
+        best_patch = p
+        insert_at = m.end()
+if insert_at is None:
+    # Fall back: before first same-minor line with higher patch, else before service:
+    for m in matches:
+        mk = re.search(rf"images\.v{re.escape(minor_key)}_(\d+)\.", m.group(0))
+        if mk and int(mk.group(1)) > ver_patch:
+            insert_at = m.start()
+            break
+if insert_at is None:
+    m = re.search(r"^service:\n", text2, re.M)
+    if not m:
+        raise SystemExit("Could not find insertion point for restored GA block")
+    insert_at = m.start()
+
+text2 = text2[:insert_at] + block + text2[insert_at:]
+open(path, "w").write(text2)
+PY
+}
+
+apply_remove_version() {
+  local ver="$1"
+  local key
+  key="$(underscore "$ver")"
+  python3 - "$HELM_VALUES_FILE" "$key" "$ver" <<'PY'
+import re, sys
+path, key, ver = sys.argv[1:4]
+text = open(path).read()
+pattern = re.compile(
+    rf"^[ \t]*# [^\n]*{re.escape(ver)}[^\n]*\n(?=[ \t]*images\.v{re.escape(key)}\.)|"
+    rf"^[ \t]*images\.v{re.escape(key)}\.[A-Za-z0-9-]+:[^\n]*\n",
+    re.M,
+)
+text2, n = pattern.subn("", text)
+if n == 0:
+    raise SystemExit(f"Could not find images.v{key}.* block to remove in {path}")
+open(path, "w").write(text2)
+PY
+  if version_entry_exists "$ver"; then
+    # Apply edits always use the local checkout paths.
+    yq -i "del(.versions[] | select(.name == \"v${ver}\"))" "$VERSIONS_YAML_FILE"
+  fi
+}
+
+apply_retire_edits() {
+  local action old detail
+  for row in "${RETIRE_ROWS[@]:-}"; do
+    IFS=$'\t' read -r action old detail <<<"$row"
+    case "$action" in
+      restore-ga)
+        apply_restore_ga_images "$old" "$LATEST_XYZ_VALUES" "$detail"
+        ok "Restored GA digests for ${old} from ${detail}"
+        ;;
+      remove-never-productized)
+        apply_remove_version "$old"
+        ok "Removed never-productized ${old} from ${HELM_VALUES_FILE} / ${VERSIONS_YAML_FILE}"
+        ;;
+    esac
+  done
+}
+
 warn_version_risks() {
   local ver="$1"
-  local key minor older
+  local key
   key="$(underscore "$ver")"
-  minor="$(istio_minor "$ver")"
 
   # Existing digests for this exact version → digest→placeholder refresh (not automated).
   if grep -Eq "images\.v${key}\.[A-Za-z0-9-]+:[[:space:]]*registry\.redhat\.io/" "$VALUES_PATH"; then
     warn "${ver}: ossm/values.yaml already has registry digests for images.v${key}.* — converting digests→placeholders is NOT automated. Edit manually if needed."
-  fi
-
-  # Older placeholder-only keys in this minor (rename pattern like v1_31_0 → v1_31_1).
-  older="$(grep -Eo "images\.v$(underscore "$minor")_[0-9]+\." "$VALUES_PATH" \
-    | sed -E "s/.*v$(underscore "$minor")_([0-9]+)\./\1/" \
-    | sort -n | uniq || true)"
-  if [[ -n "$older" ]] && ! grep -q "images\.v${key}\." "$VALUES_PATH"; then
-    if grep -Eq "images\.v$(underscore "$minor")_[0-9]+\.[A-Za-z0-9-]+:[[:space:]]*[$]{ISTIO_" "$VALUES_PATH"; then
-      warn "${ver}: ${minor}.x still has \${…} placeholders on an older patch key — confirm whether this should be a rename (see #1201) instead of adding a new block."
-    fi
   fi
 }
 
@@ -947,14 +1197,22 @@ PY
 run_pipeline() {
   local row ver status commit comps
   local -a VERIFY_ROWS=()
+  RETIRE_ROWS=()
+  LATEST_XYZ_BRANCH=""
+  LATEST_XYZ_VALUES=""
 
   info "Mode=${MODE}  repo=${REPO}  branch=${BRANCH}  versions=${VERSIONS_CSV}"
   summarize_previous_prs
   check_open_prs
 
   for ver in "${VERSIONS[@]}"; do
+    # Command substitution would discard RETIRE_ROWS updates, so verify first,
+    # then collect retire actions in this shell.
     row="$(verify_version "$ver")"
     VERIFY_ROWS+=("$row")
+  done
+  for ver in "${VERSIONS[@]}"; do
+    collect_retire_actions_for_version "$ver"
   done
 
   info "Planned edits"
@@ -970,6 +1228,7 @@ run_pipeline() {
       plan_values_edit "$ver" "$comps"
     fi
   done
+  plan_retire_edits
 
   if [[ "$MODE" == "verify-only" || "$MODE" == "dry-run" ]]; then
     ok "${MODE} complete for ${BRANCH} — no files written"
@@ -977,6 +1236,8 @@ run_pipeline() {
   fi
 
   info "Applying local edits"
+  # Retire previous placeholders first so new blocks insert after restored GA keys.
+  apply_retire_edits
   for row in "${VERIFY_ROWS[@]}"; do
     IFS=$'\t' read -r ver status commit comps <<<"$row"
     if [[ "$status" != "already-rh" ]]; then
