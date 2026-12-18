@@ -38,6 +38,12 @@ func init() {
 			CNIImage:     "registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:a5934a176e87c452b98d7006bc5e0709b22d80b478bd9b9f13f23ffc612552d9",
 			ZTunnelImage: "registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:cb6adbadc22ca80888f06094c82a402a43526d8a3081e47e6332bcf5355729db",
 		},
+		"v1.27.9": {
+			IstiodImage:  "registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9@sha256:870ba058145525409444585dab6d15155a0681ec87272f9415ff39575d182664",
+			ProxyImage:   "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:a3691fec242452a444d00ae29d7e57b6d127c8b002585ff7aa9daff94cbae71b",
+			CNIImage:     "registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:19eb1ba19aff45efa11e2f1f08832d35a0dac69d495dbf54dd94d90a6c3e879a",
+			ZTunnelImage: "registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:ff49540d5657b60b00b3200e4584456d2b96a465ac522266947ffeb3ac052e8e",
+		},
 		"v1.28.4": {
 			IstiodImage:  "registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9@sha256:978f840ceda7eb00c6f15740bcd60e241bee732cd215e9de464ce431b0156ffa",
 			ProxyImage:   "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:ba78d718627a0662f61ec633fdd2867ba5c24be6bdbc6df672d46456fb399dba",
@@ -61,6 +67,12 @@ func init() {
 			ProxyImage:   "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:e1c587919c651e10658506ba86637c08e9e2984aae797ab78364dfc2c7e0e0cb",
 			CNIImage:     "registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:f5036871f4f1badcba63053bb4e92dfeac7e7d2b4638254671a5ac5a88c95068",
 			ZTunnelImage: "registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:dfe3db9c8ca90597d54a21afb090ecfa00353efb110efefcea53fc986ff3c425",
+		},
+		"v1.28.10": {
+			IstiodImage:  "registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9@sha256:1bb682d5a204c8a3a7f6c5c61e425a6e603b94e31cc619288acdffee790330c3",
+			ProxyImage:   "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:db5609cb236cc5c2af4bb6caa0d6cb92e79269b310481b36c1620a412b43b29a",
+			CNIImage:     "registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:a0c7bfd24a16cac89491c31df6c391b5e71ac9a19d18333c31679053b2052f6b",
+			ZTunnelImage: "registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:2847cca09b501c0c490324f30b3ecb01e39c864052ee19fc04704a0fbfa81a62",
 		},
 		"v1.30.1": {
 			IstiodImage:  "registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9@sha256:38b1561e4c2d9da341ae4fe809de6a3decabdc861583e52e4a6b85f608682a7f",
@@ -91,6 +103,12 @@ func init() {
 			ProxyImage:   "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:26ca4d7be9ccb108aa099dcf968bc09c82c65f81e4a39a6406ebb00c29336d81",
 			CNIImage:     "registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:afd9e040c79879670c28d607f5e0a1cb9578abf73b17acd7d903e8972f779c08",
 			ZTunnelImage: "registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:66fb2046bf93c51dea1604a1760ec4824101a6d1bcc22f3a3f10ed51fa94969a",
+		},
+		"v1.30.9": {
+			IstiodImage:  "registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9@sha256:14e2e90eeca4f24d3ffe3f3faba2214b72055daa6e716bde9432d4d245f42ad6",
+			ProxyImage:   "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:ded40996b8297ea83928ff81d6e83e4faf22ab6593bfba49433f483eca6e11fb",
+			CNIImage:     "registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:081685fc5aa0071ce4d827c2dca744a7c7b7a7097d089e175de78c2a651a6266",
+			ZTunnelImage: "registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:bd5809928cb3a2551d4f7448a754ab624d594ead7773aa19426d11284a112056",
 		},
 	}
 }
