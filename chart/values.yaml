@@ -1,35 +1,7 @@
 name: sailoperator
 deployment:
   name: sail-operator
-  annotations:
-    images.v1_31_5.ztunnel: quay.io/sail-dev/ztunnel:1.31.5
-    images.v1_31_5.istiod: quay.io/sail-dev/pilot:1.31.5
-    images.v1_31_5.proxy: quay.io/sail-dev/proxyv2:1.31.5
-    images.v1_31_5.cni: quay.io/sail-dev/install-cni:1.31.5
-    images.v1_31_4.ztunnel: quay.io/sail-dev/ztunnel:1.31.4
-    images.v1_31_4.istiod: quay.io/sail-dev/pilot:1.31.4
-    images.v1_31_4.proxy: quay.io/sail-dev/proxyv2:1.31.4
-    images.v1_31_4.cni: quay.io/sail-dev/install-cni:1.31.4
-    images.v1_31_3.ztunnel: quay.io/sail-dev/ztunnel:1.31.3
-    images.v1_31_3.istiod: quay.io/sail-dev/pilot:1.31.3
-    images.v1_31_3.proxy: quay.io/sail-dev/proxyv2:1.31.3
-    images.v1_31_3.cni: quay.io/sail-dev/install-cni:1.31.3
-    images.v1_31_2.ztunnel: quay.io/sail-dev/ztunnel:1.31.2
-    images.v1_31_2.istiod: quay.io/sail-dev/pilot:1.31.2
-    images.v1_31_2.proxy: quay.io/sail-dev/proxyv2:1.31.2
-    images.v1_31_2.cni: quay.io/sail-dev/install-cni:1.31.2
-    images.v1_31_1.ztunnel: quay.io/sail-dev/ztunnel:1.31.1
-    images.v1_31_1.istiod: quay.io/sail-dev/pilot:1.31.1
-    images.v1_31_1.proxy: quay.io/sail-dev/proxyv2:1.31.1
-    images.v1_31_1.cni: quay.io/sail-dev/install-cni:1.31.1
-    images.v1_31_0.ztunnel: quay.io/sail-dev/ztunnel:1.31.0
-    images.v1_31_0.istiod: quay.io/sail-dev/pilot:1.31.0
-    images.v1_31_0.proxy: quay.io/sail-dev/proxyv2:1.31.0
-    images.v1_31_0.cni: quay.io/sail-dev/install-cni:1.31.0
-    images.v1_33_0-alpha_5ef70211.ztunnel: registry.istio.io/testing/ztunnel:1.33.0-alpha.5ef70211623eabf2625418ef656f2a84c9de8da3
-    images.v1_33_0-alpha_5ef70211.istiod: registry.istio.io/testing/pilot:1.33.0-alpha.5ef70211623eabf2625418ef656f2a84c9de8da3
-    images.v1_33_0-alpha_5ef70211.proxy: registry.istio.io/testing/proxyv2:1.33.0-alpha.5ef70211623eabf2625418ef656f2a84c9de8da3
-    images.v1_33_0-alpha_5ef70211.cni: registry.istio.io/testing/install-cni:1.33.0-alpha.5ef70211623eabf2625418ef656f2a84c9de8da3
+  annotations: {}
 revisionHistoryLimit: 10
 service:
   port: 8443
