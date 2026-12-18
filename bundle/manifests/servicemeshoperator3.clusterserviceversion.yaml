@@ -44,8 +44,8 @@ metadata:
       ]
     capabilities: Seamless Upgrades
     categories: OpenShift Optional, Integration & Delivery, Networking, Security
-    containerImage: ${OSSM_OPERATOR_3_5}
-    createdAt: "2026-12-07T16:45:18Z"
+    containerImage: registry.redhat.io/openshift-service-mesh/istio-rhel9-operator@sha256:2be2850bcb178458d8fa9cb7c946e1c5bfcbcdfa96281e6a34673c65bb34dc55
+    createdAt: "2026-12-18T10:07:18Z"
     description: The OpenShift Service Mesh Operator enables you to install, configure, and manage an instance of Red Hat OpenShift Service Mesh. OpenShift Service Mesh is based on the open source Istio project.
     features.operators.openshift.io/cnf: "false"
     features.operators.openshift.io/cni: "true"
@@ -833,11 +833,11 @@ spec:
                   images.v1_28_8.must-gather: registry.redhat.io/openshift-service-mesh/istio-must-gather-rhel9@sha256:50a4a4aacebe31c525bc67735a4fafe4dc4fdaae2abb13d1837872bbaaabfcd2
                   images.v1_28_8.proxy: registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:e1c587919c651e10658506ba86637c08e9e2984aae797ab78364dfc2c7e0e0cb
                   images.v1_28_8.ztunnel: registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:dfe3db9c8ca90597d54a21afb090ecfa00353efb110efefcea53fc986ff3c425
-                  images.v1_28_10.cni: ${ISTIO_CNI_1_28}
-                  images.v1_28_10.istiod: ${ISTIO_PILOT_1_28}
-                  images.v1_28_10.must-gather: ${OSSM_MUST_GATHER_3_3}
-                  images.v1_28_10.proxy: ${ISTIO_PROXY_1_28}
-                  images.v1_28_10.ztunnel: ${ISTIO_ZTUNNEL_1_28}
+                  images.v1_28_10.cni: registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:a0c7bfd24a16cac89491c31df6c391b5e71ac9a19d18333c31679053b2052f6b
+                  images.v1_28_10.istiod: registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9@sha256:1bb682d5a204c8a3a7f6c5c61e425a6e603b94e31cc619288acdffee790330c3
+                  images.v1_28_10.must-gather: registry.redhat.io/openshift-service-mesh/istio-must-gather-rhel9@sha256:136f30d444e96adb1ff5135ae25f3b7db7804839d4cdddb585922498feedeaf5
+                  images.v1_28_10.proxy: registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:db5609cb236cc5c2af4bb6caa0d6cb92e79269b310481b36c1620a412b43b29a
+                  images.v1_28_10.ztunnel: registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:2847cca09b501c0c490324f30b3ecb01e39c864052ee19fc04704a0fbfa81a62
                   images.v1_30_1.cni: registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:e27a86751f51b3836c9638b719e14e3f4444ff360e6c3add6be24ee4a1cd436b
                   images.v1_30_1.istiod: registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9@sha256:38b1561e4c2d9da341ae4fe809de6a3decabdc861583e52e4a6b85f608682a7f
                   images.v1_30_1.must-gather: registry.redhat.io/openshift-service-mesh/istio-must-gather-rhel9@sha256:879fabc490dadf6dd763630c916b5a48d9382e6f5a55c908c2ea9b6f13f16b0f
@@ -863,11 +863,11 @@ spec:
                   images.v1_30_8.must-gather: registry.redhat.io/openshift-service-mesh/istio-must-gather-rhel9@sha256:e31c6714f3123d3946b28f0b78f4a1970c826cb578c3358dbf2b3885962e2c22
                   images.v1_30_8.proxy: registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:26ca4d7be9ccb108aa099dcf968bc09c82c65f81e4a39a6406ebb00c29336d81
                   images.v1_30_8.ztunnel: registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:66fb2046bf93c51dea1604a1760ec4824101a6d1bcc22f3a3f10ed51fa94969a
-                  images.v1_30_9.cni: ${ISTIO_CNI_1_30}
-                  images.v1_30_9.istiod: ${ISTIO_PILOT_1_30}
-                  images.v1_30_9.must-gather: ${OSSM_MUST_GATHER_3_4}
-                  images.v1_30_9.proxy: ${ISTIO_PROXY_1_30}
-                  images.v1_30_9.ztunnel: ${ISTIO_ZTUNNEL_1_30}
+                  images.v1_30_9.cni: registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:081685fc5aa0071ce4d827c2dca744a7c7b7a7097d089e175de78c2a651a6266
+                  images.v1_30_9.istiod: registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9@sha256:14e2e90eeca4f24d3ffe3f3faba2214b72055daa6e716bde9432d4d245f42ad6
+                  images.v1_30_9.must-gather: registry.redhat.io/openshift-service-mesh/istio-must-gather-rhel9@sha256:354e74c2b6785f2c0885d0eb34f7a4716a977929b286347700503fbf9ab819ab
+                  images.v1_30_9.proxy: registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:ded40996b8297ea83928ff81d6e83e4faf22ab6593bfba49433f483eca6e11fb
+                  images.v1_30_9.ztunnel: registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:bd5809928cb3a2551d4f7448a754ab624d594ead7773aa19426d11284a112056
                   images.v1_31_1.cni: registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:4a600bc7bd3d6eb00db3924cbc78d7896cce70146950857d934ace0f62ce297d
                   images.v1_31_1.istiod: registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9@sha256:7c7f5a7c09bf90e32ed246db3925441657d7dd89ad52e087696a9b08f14ee3f3
                   images.v1_31_1.proxy: registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:a7556f3c898f59f6bff392afb1debc5081f59044b679e80957ed3b24d26e0eaa
@@ -876,10 +876,10 @@ spec:
                   images.v1_31_4.istiod: registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9@sha256:8e9940015d7f6b6a23d36e74ffa683421964c7b5ec20810be7b2948ea3e32319
                   images.v1_31_4.proxy: registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:ae0042b86a8eb4cbf5c784f24a4ddebfff23e69e972f812aa31f30e800f68954
                   images.v1_31_4.ztunnel: registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:3d16e238984a9c826e159ca2865fe5e8cf0c02ffd375ee9b51a64176d7e02220
-                  images.v1_31_5.cni: ${ISTIO_CNI_1_31}
-                  images.v1_31_5.istiod: ${ISTIO_PILOT_1_31}
-                  images.v1_31_5.proxy: ${ISTIO_PROXY_1_31}
-                  images.v1_31_5.ztunnel: ${ISTIO_ZTUNNEL_1_31}
+                  images.v1_31_5.cni: registry.redhat.io/openshift-service-mesh/istio-cni-rhel9@sha256:b60fe8d7a46d9b1054659e40842a79b0d355e1ea49705e8ae94615c4fb91a4e3
+                  images.v1_31_5.istiod: registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9@sha256:2d406e59028761692c1d48d0ce35a129306103423a079c7a036c26bb84a1c1c2
+                  images.v1_31_5.proxy: registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:31dcba7953ccb1a3e20309d66d8fc5f7dd4a944d623fd762bfc32203da44e652
+                  images.v1_31_5.ztunnel: registry.redhat.io/openshift-service-mesh/istio-ztunnel-rhel9@sha256:2696297fe7e6a4d226a214e18b70a85e5c76c173ed891dcaf9bb70c81d6867ef
                   kubectl.kubernetes.io/default-container: sail-operator
                 labels:
                   app.kubernetes.io/created-by: servicemeshoperator3
@@ -909,7 +909,7 @@ spec:
                       - --zap-log-level=info
                     command:
                       - /sail-operator
-                    image: ${OSSM_OPERATOR_3_5}
+                    image: registry.redhat.io/openshift-service-mesh/istio-rhel9-operator@sha256:2be2850bcb178458d8fa9cb7c946e1c5bfcbcdfa96281e6a34673c65bb34dc55
                     livenessProbe:
                       httpGet:
                         path: /healthz
