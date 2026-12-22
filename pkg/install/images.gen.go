@@ -21,11 +21,53 @@ import "github.com/istio-ecosystem/sail-operator/pkg/config"
 // DefaultImageDigests returns the default image digests for each supported Istio version.
 func DefaultImageDigests() map[string]config.IstioImageConfig {
 	return map[string]config.IstioImageConfig{
-		"v1.24.4": {
-			IstiodImage:  "registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9:1.24.4",
-			ProxyImage:   "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9:1.24.4",
-			CNIImage:     "registry.redhat.io/openshift-service-mesh/istio-cni-rhel9:1.24.4",
-			ZTunnelImage: "registry.redhat.io/openshift-service-mesh/istio-pilot-rhel9:1.24.4",
+		"v1.31.6": {
+			IstiodImage:  "quay.io/sail-dev/pilot:1.31.6",
+			ProxyImage:   "quay.io/sail-dev/proxyv2:1.31.6",
+			CNIImage:     "quay.io/sail-dev/install-cni:1.31.6",
+			ZTunnelImage: "quay.io/sail-dev/ztunnel:1.31.6",
+		},
+		"v1.31.5": {
+			IstiodImage:  "quay.io/sail-dev/pilot:1.31.5",
+			ProxyImage:   "quay.io/sail-dev/proxyv2:1.31.5",
+			CNIImage:     "quay.io/sail-dev/install-cni:1.31.5",
+			ZTunnelImage: "quay.io/sail-dev/ztunnel:1.31.5",
+		},
+		"v1.31.4": {
+			IstiodImage:  "quay.io/sail-dev/pilot:1.31.4",
+			ProxyImage:   "quay.io/sail-dev/proxyv2:1.31.4",
+			CNIImage:     "quay.io/sail-dev/install-cni:1.31.4",
+			ZTunnelImage: "quay.io/sail-dev/ztunnel:1.31.4",
+		},
+		"v1.31.3": {
+			IstiodImage:  "quay.io/sail-dev/pilot:1.31.3",
+			ProxyImage:   "quay.io/sail-dev/proxyv2:1.31.3",
+			CNIImage:     "quay.io/sail-dev/install-cni:1.31.3",
+			ZTunnelImage: "quay.io/sail-dev/ztunnel:1.31.3",
+		},
+		"v1.31.2": {
+			IstiodImage:  "quay.io/sail-dev/pilot:1.31.2",
+			ProxyImage:   "quay.io/sail-dev/proxyv2:1.31.2",
+			CNIImage:     "quay.io/sail-dev/install-cni:1.31.2",
+			ZTunnelImage: "quay.io/sail-dev/ztunnel:1.31.2",
+		},
+		"v1.31.1": {
+			IstiodImage:  "quay.io/sail-dev/pilot:1.31.1",
+			ProxyImage:   "quay.io/sail-dev/proxyv2:1.31.1",
+			CNIImage:     "quay.io/sail-dev/install-cni:1.31.1",
+			ZTunnelImage: "quay.io/sail-dev/ztunnel:1.31.1",
+		},
+		"v1.31.0": {
+			IstiodImage:  "quay.io/sail-dev/pilot:1.31.0",
+			ProxyImage:   "quay.io/sail-dev/proxyv2:1.31.0",
+			CNIImage:     "quay.io/sail-dev/install-cni:1.31.0",
+			ZTunnelImage: "quay.io/sail-dev/ztunnel:1.31.0",
+		},
+		"v1.33.0-alpha.b3a7df8f": {
+			IstiodImage:  "registry.istio.io/testing/pilot:1.33.0-alpha.b3a7df8f5fb50b3cda64697602cd02541dfe9840",
+			ProxyImage:   "registry.istio.io/testing/proxyv2:1.33.0-alpha.b3a7df8f5fb50b3cda64697602cd02541dfe9840",
+			CNIImage:     "registry.istio.io/testing/install-cni:1.33.0-alpha.b3a7df8f5fb50b3cda64697602cd02541dfe9840",
+			ZTunnelImage: "registry.istio.io/testing/ztunnel:1.33.0-alpha.b3a7df8f5fb50b3cda64697602cd02541dfe9840",
 		},
 	}
 }
