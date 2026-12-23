@@ -26,7 +26,7 @@ csv:
     - v1.31.1
     - v1.31.0
     - master
-    - v1.33.0-alpha.b3a7df8f
+    - v1.33.0-alpha.ef1fd479
 
     [See this page](https://github.com/istio-ecosystem/sail-operator/blob/main/bundle/README.md) for instructions on how to use it.
   support: Community based
