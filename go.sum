@@ -481,6 +481,8 @@ istio.io/api v1.31.7-0.20261220133908-e3672f6e975f h1:iMDcEAe771WJRHm6o7Q8bJEP6t
 istio.io/api v1.31.7-0.20261220133908-e3672f6e975f/go.mod h1:+brQWcBHoROuyA6fv8rbgg8Kfn0RCGuqoY0duCMuSLA=
 istio.io/client-go v1.31.7-0.20261220134208-52ba1a943690 h1:exnj6BRJFCmRQFgCM+rQ2UC23mihVhgdnZ4/ujCq7uc=
 istio.io/client-go v1.31.7-0.20261220134208-52ba1a943690/go.mod h1:O53gJWkQ8ZNUTXvzsrlzqgZph3U4tcXeGGwQRTpnp7c=
+istio.io/istio v1.31.7-0.20261228024106-f1d9900e9f0a h1:5Ia9C4nyO6SICZTkQst8FvrDH8jB0vu5EP+orZqLYQQ=
+istio.io/istio v1.31.7-0.20261228024106-f1d9900e9f0a/go.mod h1:wNt5B0lG7ACOVwOxraq9pH1LQs6LOI6aZCQZ3ff6hgg=
 k8s.io/api v0.37.2 h1:PnxqnUFy93jr2GcpWDkKOm8wfy25kT9wa572MuQS8oc=
 k8s.io/api v0.37.2/go.mod h1:+NVRLft99kx+Jg9v34GmHw867Dapim89TSyCsn2hK+M=
 k8s.io/apiextensions-apiserver v0.37.2 h1:myaUiAlm1NRLYdpAvWYTqdgeiCepFupJiRFVVueMUYw=
