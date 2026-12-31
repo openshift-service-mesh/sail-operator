@@ -77,7 +77,7 @@ fi
 TOOLS_REGISTRY_PROVIDER=${TOOLS_REGISTRY_PROVIDER:-quay.io}
 PROJECT_ID=${PROJECT_ID:-sail-dev}
 if [[ "${IMAGE_VERSION:-}" == "" ]]; then
-  IMAGE_VERSION=release-1.28-879cab1fff4bf7578feb9973cac1e413b6e16147
+  IMAGE_VERSION=release-1.28-go1.26.9
 fi
 if [[ "${IMAGE_NAME:-}" == "" ]]; then
   IMAGE_NAME=build-tools
